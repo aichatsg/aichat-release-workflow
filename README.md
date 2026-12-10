@@ -13,7 +13,7 @@ releases across every product repo (backend, frontend, ai-backend, …):
 ## Requirements pinned by this repo
 
 - **Node.js `24.17.0`** — pinned in [.nvmrc](.nvmrc), [.node-version](.node-version), and every `actions/setup-node` step.
-- **Package manager: `pnpm@9`** — declared via `packageManager` in [package.json](package.json) and set up with `pnpm/action-setup@v4`.
+- **Package manager: `pnpm@9`** — declared via `packageManager` in [package.json](package.json) and set up with `pnpm/action-setup`.
 - **TypeScript**, strict mode, ESM (`NodeNext`).
 - **Compiler: [`tsup`](https://tsup.egoist.dev/)** — scripts are compiled to `dist/` and executed with plain `node`.
 
@@ -131,8 +131,17 @@ pnpm run:notify-slack
    publish a GitHub Release, and move the current major-version alias (e.g. `v0`)
    so callers pinned to that alias pick up the change.
 
-Callers should pin to the current major alias (`@v0` today) or a specific `@sha`
-for maximum safety.
+Callers can use the current major alias (`@v0` today), but a commit SHA is safer.
+When you pin to a SHA, set `tools_ref` to the same SHA. Otherwise the release
+scripts still come from `v0`. Dependabot updates the `uses:` line only, so change
+`tools_ref` by hand in the same PR:
+
+```yaml
+uses: aichatsg/aichat-release-workflow/.github/workflows/release.yml@<sha> # vX.Y.Z
+with:
+  product_name: Backend
+  tools_ref: <sha>
+```
 
 ---
 
